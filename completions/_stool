@@ -45,6 +45,175 @@ _arguments "${_arguments_options[@]}" : \
 '--help[Print help]' \
 && ret=0
 ;;
+(repo)
+_arguments "${_arguments_options[@]}" : \
+'--path=[Repository directory (defaults to the current directory)]:DIR:_files' \
+'-v[Show more debugging information]' \
+'--verbose[Show more debugging information]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_stool__repo_commands" \
+"*::: :->repo" \
+&& ret=0
+
+    case $state in
+    (repo)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:stool-repo-command-$line[1]:"
+        case $line[1] in
+            (signingkey)
+_arguments "${_arguments_options[@]}" : \
+'--path=[Repository directory (defaults to the current directory)]:DIR:_files' \
+'-v[Show more debugging information]' \
+'--verbose[Show more debugging information]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_stool__repo__signingkey_commands" \
+"*::: :->signingkey" \
+&& ret=0
+
+    case $state in
+    (signingkey)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:stool-repo-signingkey-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'--path=[Repository directory (defaults to the current directory)]:DIR:_files' \
+'-v[Show more debugging information]' \
+'--verbose[Show more debugging information]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+'--path=[Repository directory (defaults to the current directory)]:DIR:_files' \
+'--dry-run[Preview without signing or writing configuration]' \
+'-v[Show more debugging information]' \
+'--verbose[Show more debugging information]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::fingerprint -- Full primary key or signing subkey fingerprint; prompt when omitted:_default' \
+&& ret=0
+;;
+(verify)
+_arguments "${_arguments_options[@]}" : \
+'--path=[Repository directory (defaults to the current directory)]:DIR:_files' \
+'-v[Show more debugging information]' \
+'--verbose[Show more debugging information]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(reset)
+_arguments "${_arguments_options[@]}" : \
+'--path=[Repository directory (defaults to the current directory)]:DIR:_files' \
+'--dry-run[Preview without changing configuration]' \
+'-v[Show more debugging information]' \
+'--verbose[Show more debugging information]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_stool__repo__signingkey__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:stool-repo-signingkey-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(verify)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(reset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_stool__repo__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:stool-repo-help-command-$line[1]:"
+        case $line[1] in
+            (signingkey)
+_arguments "${_arguments_options[@]}" : \
+":: :_stool__repo__help__signingkey_commands" \
+"*::: :->signingkey" \
+&& ret=0
+
+    case $state in
+    (signingkey)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:stool-repo-help-signingkey-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(verify)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(reset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
 (dotfile)
 _arguments "${_arguments_options[@]}" : \
 '--source=[Local source repository (saved by init)]:SOURCE:_files' \
@@ -610,6 +779,54 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
+(repo)
+_arguments "${_arguments_options[@]}" : \
+":: :_stool__help__repo_commands" \
+"*::: :->repo" \
+&& ret=0
+
+    case $state in
+    (repo)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:stool-help-repo-command-$line[1]:"
+        case $line[1] in
+            (signingkey)
+_arguments "${_arguments_options[@]}" : \
+":: :_stool__help__repo__signingkey_commands" \
+"*::: :->signingkey" \
+&& ret=0
+
+    case $state in
+    (signingkey)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:stool-help-repo-signingkey-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(verify)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(reset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
 (dotfile)
 _arguments "${_arguments_options[@]}" : \
 ":: :_stool__help__dotfile_commands" \
@@ -783,6 +1000,7 @@ esac
 _stool_commands() {
     local commands; commands=(
 'init:Save dotfiles defaults, initialize Apple settings and optionally restore offline keys' \
+'repo:Manage repository-local Git settings' \
 'dotfile:Manage dotfiles from a Git repository' \
 'secrets:Back up and restore GPG and SSH keys independently of dotfiles' \
 'completions:Generate shell completions from the current command definitions' \
@@ -1106,6 +1324,7 @@ _stool__dotfile__verify_commands() {
 _stool__help_commands() {
     local commands; commands=(
 'init:Save dotfiles defaults, initialize Apple settings and optionally restore offline keys' \
+'repo:Manage repository-local Git settings' \
 'dotfile:Manage dotfiles from a Git repository' \
 'secrets:Back up and restore GPG and SSH keys independently of dotfiles' \
 'completions:Generate shell completions from the current command definitions' \
@@ -1268,6 +1487,43 @@ _stool__help__man_commands() {
     local commands; commands=()
     _describe -t commands 'stool help man commands' commands "$@"
 }
+(( $+functions[_stool__help__repo_commands] )) ||
+_stool__help__repo_commands() {
+    local commands; commands=(
+'signingkey:Inspect and configure the repository'\''s OpenPGP signing key' \
+    )
+    _describe -t commands 'stool help repo commands' commands "$@"
+}
+(( $+functions[_stool__help__repo__signingkey_commands] )) ||
+_stool__help__repo__signingkey_commands() {
+    local commands; commands=(
+'list:List usable local OpenPGP signing keys' \
+'set:Select a key and enable automatic commit signing in this repository' \
+'verify:Sign and verify temporary data without creating a commit' \
+'reset:Remove only the repository-local signing key override' \
+    )
+    _describe -t commands 'stool help repo signingkey commands' commands "$@"
+}
+(( $+functions[_stool__help__repo__signingkey__list_commands] )) ||
+_stool__help__repo__signingkey__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool help repo signingkey list commands' commands "$@"
+}
+(( $+functions[_stool__help__repo__signingkey__reset_commands] )) ||
+_stool__help__repo__signingkey__reset_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool help repo signingkey reset commands' commands "$@"
+}
+(( $+functions[_stool__help__repo__signingkey__set_commands] )) ||
+_stool__help__repo__signingkey__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool help repo signingkey set commands' commands "$@"
+}
+(( $+functions[_stool__help__repo__signingkey__verify_commands] )) ||
+_stool__help__repo__signingkey__verify_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool help repo signingkey verify commands' commands "$@"
+}
 (( $+functions[_stool__help__secrets_commands] )) ||
 _stool__help__secrets_commands() {
     local commands; commands=(
@@ -1295,6 +1551,124 @@ _stool__init_commands() {
 _stool__man_commands() {
     local commands; commands=()
     _describe -t commands 'stool man commands' commands "$@"
+}
+(( $+functions[_stool__repo_commands] )) ||
+_stool__repo_commands() {
+    local commands; commands=(
+'signingkey:Inspect and configure the repository'\''s OpenPGP signing key' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'stool repo commands' commands "$@"
+}
+(( $+functions[_stool__repo__help_commands] )) ||
+_stool__repo__help_commands() {
+    local commands; commands=(
+'signingkey:Inspect and configure the repository'\''s OpenPGP signing key' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'stool repo help commands' commands "$@"
+}
+(( $+functions[_stool__repo__help__help_commands] )) ||
+_stool__repo__help__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo help help commands' commands "$@"
+}
+(( $+functions[_stool__repo__help__signingkey_commands] )) ||
+_stool__repo__help__signingkey_commands() {
+    local commands; commands=(
+'list:List usable local OpenPGP signing keys' \
+'set:Select a key and enable automatic commit signing in this repository' \
+'verify:Sign and verify temporary data without creating a commit' \
+'reset:Remove only the repository-local signing key override' \
+    )
+    _describe -t commands 'stool repo help signingkey commands' commands "$@"
+}
+(( $+functions[_stool__repo__help__signingkey__list_commands] )) ||
+_stool__repo__help__signingkey__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo help signingkey list commands' commands "$@"
+}
+(( $+functions[_stool__repo__help__signingkey__reset_commands] )) ||
+_stool__repo__help__signingkey__reset_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo help signingkey reset commands' commands "$@"
+}
+(( $+functions[_stool__repo__help__signingkey__set_commands] )) ||
+_stool__repo__help__signingkey__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo help signingkey set commands' commands "$@"
+}
+(( $+functions[_stool__repo__help__signingkey__verify_commands] )) ||
+_stool__repo__help__signingkey__verify_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo help signingkey verify commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey_commands] )) ||
+_stool__repo__signingkey_commands() {
+    local commands; commands=(
+'list:List usable local OpenPGP signing keys' \
+'set:Select a key and enable automatic commit signing in this repository' \
+'verify:Sign and verify temporary data without creating a commit' \
+'reset:Remove only the repository-local signing key override' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'stool repo signingkey commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__help_commands] )) ||
+_stool__repo__signingkey__help_commands() {
+    local commands; commands=(
+'list:List usable local OpenPGP signing keys' \
+'set:Select a key and enable automatic commit signing in this repository' \
+'verify:Sign and verify temporary data without creating a commit' \
+'reset:Remove only the repository-local signing key override' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'stool repo signingkey help commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__help__help_commands] )) ||
+_stool__repo__signingkey__help__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey help help commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__help__list_commands] )) ||
+_stool__repo__signingkey__help__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey help list commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__help__reset_commands] )) ||
+_stool__repo__signingkey__help__reset_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey help reset commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__help__set_commands] )) ||
+_stool__repo__signingkey__help__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey help set commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__help__verify_commands] )) ||
+_stool__repo__signingkey__help__verify_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey help verify commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__list_commands] )) ||
+_stool__repo__signingkey__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey list commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__reset_commands] )) ||
+_stool__repo__signingkey__reset_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey reset commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__set_commands] )) ||
+_stool__repo__signingkey__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey set commands' commands "$@"
+}
+(( $+functions[_stool__repo__signingkey__verify_commands] )) ||
+_stool__repo__signingkey__verify_commands() {
+    local commands; commands=()
+    _describe -t commands 'stool repo signingkey verify commands' commands "$@"
 }
 (( $+functions[_stool__secrets_commands] )) ||
 _stool__secrets_commands() {

@@ -4,6 +4,7 @@
 pub mod apple;
 pub mod dotfile;
 pub mod init;
+pub mod repo;
 pub mod secrets;
 
 use clap::{Parser, Subcommand};
@@ -44,6 +45,7 @@ pub enum Commands {
 #[derive(Subcommand, Debug)]
 pub enum BaseCommands {
     Init(init::InitCommand),
+    Repo(repo::RepoCommand),
     Dotfile(dotfile::DotfileCommand),
     Secrets(secrets::SecretsCommand),
     /// Generate shell completions from the current command definitions

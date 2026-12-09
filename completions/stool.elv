@@ -25,6 +25,7 @@ set edit:completion:arg-completer[stool] = {|@words|
             cand -V 'Print version'
             cand --version 'Print version'
             cand init 'Save dotfiles defaults, initialize Apple settings and optionally restore offline keys'
+            cand repo 'Manage repository-local Git settings'
             cand dotfile 'Manage dotfiles from a Git repository'
             cand secrets 'Back up and restore GPG and SSH keys independently of dotfiles'
             cand completions 'Generate shell completions from the current command definitions'
@@ -44,6 +45,94 @@ set edit:completion:arg-completer[stool] = {|@words|
             cand --verbose 'Show more debugging information'
             cand -h 'Print help'
             cand --help 'Print help'
+        }
+        &'stool;repo'= {
+            cand --path 'Repository directory (defaults to the current directory)'
+            cand -v 'Show more debugging information'
+            cand --verbose 'Show more debugging information'
+            cand -h 'Print help'
+            cand --help 'Print help'
+            cand signingkey 'Inspect and configure the repository''s OpenPGP signing key'
+            cand help 'Print this message or the help of the given subcommand(s)'
+        }
+        &'stool;repo;signingkey'= {
+            cand --path 'Repository directory (defaults to the current directory)'
+            cand -v 'Show more debugging information'
+            cand --verbose 'Show more debugging information'
+            cand -h 'Print help'
+            cand --help 'Print help'
+            cand list 'List usable local OpenPGP signing keys'
+            cand set 'Select a key and enable automatic commit signing in this repository'
+            cand verify 'Sign and verify temporary data without creating a commit'
+            cand reset 'Remove only the repository-local signing key override'
+            cand help 'Print this message or the help of the given subcommand(s)'
+        }
+        &'stool;repo;signingkey;list'= {
+            cand --path 'Repository directory (defaults to the current directory)'
+            cand -v 'Show more debugging information'
+            cand --verbose 'Show more debugging information'
+            cand -h 'Print help'
+            cand --help 'Print help'
+        }
+        &'stool;repo;signingkey;set'= {
+            cand --path 'Repository directory (defaults to the current directory)'
+            cand --dry-run 'Preview without signing or writing configuration'
+            cand -v 'Show more debugging information'
+            cand --verbose 'Show more debugging information'
+            cand -h 'Print help'
+            cand --help 'Print help'
+        }
+        &'stool;repo;signingkey;verify'= {
+            cand --path 'Repository directory (defaults to the current directory)'
+            cand -v 'Show more debugging information'
+            cand --verbose 'Show more debugging information'
+            cand -h 'Print help'
+            cand --help 'Print help'
+        }
+        &'stool;repo;signingkey;reset'= {
+            cand --path 'Repository directory (defaults to the current directory)'
+            cand --dry-run 'Preview without changing configuration'
+            cand -v 'Show more debugging information'
+            cand --verbose 'Show more debugging information'
+            cand -h 'Print help'
+            cand --help 'Print help'
+        }
+        &'stool;repo;signingkey;help'= {
+            cand list 'List usable local OpenPGP signing keys'
+            cand set 'Select a key and enable automatic commit signing in this repository'
+            cand verify 'Sign and verify temporary data without creating a commit'
+            cand reset 'Remove only the repository-local signing key override'
+            cand help 'Print this message or the help of the given subcommand(s)'
+        }
+        &'stool;repo;signingkey;help;list'= {
+        }
+        &'stool;repo;signingkey;help;set'= {
+        }
+        &'stool;repo;signingkey;help;verify'= {
+        }
+        &'stool;repo;signingkey;help;reset'= {
+        }
+        &'stool;repo;signingkey;help;help'= {
+        }
+        &'stool;repo;help'= {
+            cand signingkey 'Inspect and configure the repository''s OpenPGP signing key'
+            cand help 'Print this message or the help of the given subcommand(s)'
+        }
+        &'stool;repo;help;signingkey'= {
+            cand list 'List usable local OpenPGP signing keys'
+            cand set 'Select a key and enable automatic commit signing in this repository'
+            cand verify 'Sign and verify temporary data without creating a commit'
+            cand reset 'Remove only the repository-local signing key override'
+        }
+        &'stool;repo;help;signingkey;list'= {
+        }
+        &'stool;repo;help;signingkey;set'= {
+        }
+        &'stool;repo;help;signingkey;verify'= {
+        }
+        &'stool;repo;help;signingkey;reset'= {
+        }
+        &'stool;repo;help;help'= {
         }
         &'stool;dotfile'= {
             cand --source 'Local source repository (saved by init)'
@@ -419,6 +508,7 @@ set edit:completion:arg-completer[stool] = {|@words|
         }
         &'stool;help'= {
             cand init 'Save dotfiles defaults, initialize Apple settings and optionally restore offline keys'
+            cand repo 'Manage repository-local Git settings'
             cand dotfile 'Manage dotfiles from a Git repository'
             cand secrets 'Back up and restore GPG and SSH keys independently of dotfiles'
             cand completions 'Generate shell completions from the current command definitions'
@@ -427,6 +517,23 @@ set edit:completion:arg-completer[stool] = {|@words|
             cand help 'Print this message or the help of the given subcommand(s)'
         }
         &'stool;help;init'= {
+        }
+        &'stool;help;repo'= {
+            cand signingkey 'Inspect and configure the repository''s OpenPGP signing key'
+        }
+        &'stool;help;repo;signingkey'= {
+            cand list 'List usable local OpenPGP signing keys'
+            cand set 'Select a key and enable automatic commit signing in this repository'
+            cand verify 'Sign and verify temporary data without creating a commit'
+            cand reset 'Remove only the repository-local signing key override'
+        }
+        &'stool;help;repo;signingkey;list'= {
+        }
+        &'stool;help;repo;signingkey;set'= {
+        }
+        &'stool;help;repo;signingkey;verify'= {
+        }
+        &'stool;help;repo;signingkey;reset'= {
         }
         &'stool;help;dotfile'= {
             cand init 'Clone a Git URL and save configuration'

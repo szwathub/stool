@@ -5,6 +5,7 @@ mod common;
 mod dotfile;
 mod help;
 mod init;
+mod repo;
 mod secrets;
 
 use clap::Parser;
@@ -22,6 +23,7 @@ fn run(cli: Cli) -> anyhow::Result<()> {
         #[cfg(target_os = "macos")]
         cli::Commands::Apple(cmd) => apple::run(&cmd, cli.verbose)?,
         cli::Commands::Base(command) => match command {
+            cli::BaseCommands::Repo(cmd) => repo::run(&cmd)?,
             cli::BaseCommands::Init(cmd) => init::run(&cmd, cli.verbose)?,
             cli::BaseCommands::Dotfile(cmd) => dotfile::run(&cmd, cli.verbose)?,
             cli::BaseCommands::Secrets(cmd) => secrets::run(&cmd)?,

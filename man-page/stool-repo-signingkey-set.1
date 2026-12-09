@@ -1,0 +1,19 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH stool-repo-signingkey-set 1  "stool-repo-signingkey-set "
+.SH NAME
+stool\-repo\-signingkey\-set \- Select a key and enable automatic commit signing in this repository
+.SH SYNOPSIS
+\fBstool\-repo\-signingkey\-set\fR [\fB\-\-dry\-run\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fIFINGERPRINT\fR]
+.SH DESCRIPTION
+Select a key and enable automatic commit signing in this repository
+.SH OPTIONS
+.TP
+\fB\-\-dry\-run\fR
+Preview without signing or writing configuration
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+[\fIFINGERPRINT\fR]
+Full primary key or signing subkey fingerprint; prompt when omitted

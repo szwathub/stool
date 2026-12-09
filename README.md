@@ -126,3 +126,11 @@ stool secrets restore --input /Volumes/Backup/my-keys.tar.age
 备份密码在终端隐藏输入，单独保管。备份包、恢复目录和密码文件须位于 Git 工作区外；恢复默认写入 HOME，不覆盖冲突文件。仅存于硬件或 agent 中的私钥不在备份范围内。
 
 MIT · Zhiwei Sun (@szwathub) · szwathub@gmail.com
+
+### 仓库签名密钥
+
+`stool repo signingkey` 显示当前仓库的有效密钥、配置来源和自动签名状态；`list` 列出本机可用的 OpenPGP 私钥；`set [完整指纹]` 指定或交互选择密钥，验证成功后设置仓库本地 `user.signingkey` 并开启 `commit.gpgsign`。非交互输入必须指定指纹，签名验证可能需要 GPG pinentry 或硬件密钥。
+
+`verify` 使用临时数据验证本地签名，不创建提交，也不代表托管平台已认可公钥；`reset` 仅移除仓库本地密钥覆盖，保留自动签名开关。`set`/`reset` 支持 `--dry-run`，不签名、不写配置。通过 `stool repo --path <目录>` 指定其他仓库。
+
+这些操作不修改邮箱、标签签名、签名格式或全局配置。签名格式未设置时使用 Git 默认 OpenPGP；有效格式为 SSH/X.509 时拒绝设置 GPG key。配置路径会在变更前显示，linked worktrees 共享仓库配置。密钥导入、备份、恢复仍由 GPG 和 `stool secrets` 负责。

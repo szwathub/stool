@@ -28,6 +28,7 @@ Register-ArgumentCompleter -Native -CommandName 'stool' -ScriptBlock {
             [CompletionResult]::new('-V', '-V ', [CompletionResultType]::ParameterName, 'Print version')
             [CompletionResult]::new('--version', '--version', [CompletionResultType]::ParameterName, 'Print version')
             [CompletionResult]::new('init', 'init', [CompletionResultType]::ParameterValue, 'Save dotfiles defaults, initialize Apple settings and optionally restore offline keys')
+            [CompletionResult]::new('repo', 'repo', [CompletionResultType]::ParameterValue, 'Manage repository-local Git settings')
             [CompletionResult]::new('dotfile', 'dotfile', [CompletionResultType]::ParameterValue, 'Manage dotfiles from a Git repository')
             [CompletionResult]::new('secrets', 'secrets', [CompletionResultType]::ParameterValue, 'Back up and restore GPG and SSH keys independently of dotfiles')
             [CompletionResult]::new('completions', 'completions', [CompletionResultType]::ParameterValue, 'Generate shell completions from the current command definitions')
@@ -48,6 +49,113 @@ Register-ArgumentCompleter -Native -CommandName 'stool' -ScriptBlock {
             [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
             [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
             [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            break
+        }
+        'stool;repo' {
+            [CompletionResult]::new('--path', '--path', [CompletionResultType]::ParameterName, 'Repository directory (defaults to the current directory)')
+            [CompletionResult]::new('-v', '-v', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('signingkey', 'signingkey', [CompletionResultType]::ParameterValue, 'Inspect and configure the repository''s OpenPGP signing key')
+            [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
+            break
+        }
+        'stool;repo;signingkey' {
+            [CompletionResult]::new('--path', '--path', [CompletionResultType]::ParameterName, 'Repository directory (defaults to the current directory)')
+            [CompletionResult]::new('-v', '-v', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('list', 'list', [CompletionResultType]::ParameterValue, 'List usable local OpenPGP signing keys')
+            [CompletionResult]::new('set', 'set', [CompletionResultType]::ParameterValue, 'Select a key and enable automatic commit signing in this repository')
+            [CompletionResult]::new('verify', 'verify', [CompletionResultType]::ParameterValue, 'Sign and verify temporary data without creating a commit')
+            [CompletionResult]::new('reset', 'reset', [CompletionResultType]::ParameterValue, 'Remove only the repository-local signing key override')
+            [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
+            break
+        }
+        'stool;repo;signingkey;list' {
+            [CompletionResult]::new('--path', '--path', [CompletionResultType]::ParameterName, 'Repository directory (defaults to the current directory)')
+            [CompletionResult]::new('-v', '-v', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            break
+        }
+        'stool;repo;signingkey;set' {
+            [CompletionResult]::new('--path', '--path', [CompletionResultType]::ParameterName, 'Repository directory (defaults to the current directory)')
+            [CompletionResult]::new('--dry-run', '--dry-run', [CompletionResultType]::ParameterName, 'Preview without signing or writing configuration')
+            [CompletionResult]::new('-v', '-v', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            break
+        }
+        'stool;repo;signingkey;verify' {
+            [CompletionResult]::new('--path', '--path', [CompletionResultType]::ParameterName, 'Repository directory (defaults to the current directory)')
+            [CompletionResult]::new('-v', '-v', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            break
+        }
+        'stool;repo;signingkey;reset' {
+            [CompletionResult]::new('--path', '--path', [CompletionResultType]::ParameterName, 'Repository directory (defaults to the current directory)')
+            [CompletionResult]::new('--dry-run', '--dry-run', [CompletionResultType]::ParameterName, 'Preview without changing configuration')
+            [CompletionResult]::new('-v', '-v', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            break
+        }
+        'stool;repo;signingkey;help' {
+            [CompletionResult]::new('list', 'list', [CompletionResultType]::ParameterValue, 'List usable local OpenPGP signing keys')
+            [CompletionResult]::new('set', 'set', [CompletionResultType]::ParameterValue, 'Select a key and enable automatic commit signing in this repository')
+            [CompletionResult]::new('verify', 'verify', [CompletionResultType]::ParameterValue, 'Sign and verify temporary data without creating a commit')
+            [CompletionResult]::new('reset', 'reset', [CompletionResultType]::ParameterValue, 'Remove only the repository-local signing key override')
+            [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
+            break
+        }
+        'stool;repo;signingkey;help;list' {
+            break
+        }
+        'stool;repo;signingkey;help;set' {
+            break
+        }
+        'stool;repo;signingkey;help;verify' {
+            break
+        }
+        'stool;repo;signingkey;help;reset' {
+            break
+        }
+        'stool;repo;signingkey;help;help' {
+            break
+        }
+        'stool;repo;help' {
+            [CompletionResult]::new('signingkey', 'signingkey', [CompletionResultType]::ParameterValue, 'Inspect and configure the repository''s OpenPGP signing key')
+            [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
+            break
+        }
+        'stool;repo;help;signingkey' {
+            [CompletionResult]::new('list', 'list', [CompletionResultType]::ParameterValue, 'List usable local OpenPGP signing keys')
+            [CompletionResult]::new('set', 'set', [CompletionResultType]::ParameterValue, 'Select a key and enable automatic commit signing in this repository')
+            [CompletionResult]::new('verify', 'verify', [CompletionResultType]::ParameterValue, 'Sign and verify temporary data without creating a commit')
+            [CompletionResult]::new('reset', 'reset', [CompletionResultType]::ParameterValue, 'Remove only the repository-local signing key override')
+            break
+        }
+        'stool;repo;help;signingkey;list' {
+            break
+        }
+        'stool;repo;help;signingkey;set' {
+            break
+        }
+        'stool;repo;help;signingkey;verify' {
+            break
+        }
+        'stool;repo;help;signingkey;reset' {
+            break
+        }
+        'stool;repo;help;help' {
             break
         }
         'stool;dotfile' {
@@ -483,6 +591,7 @@ Register-ArgumentCompleter -Native -CommandName 'stool' -ScriptBlock {
         }
         'stool;help' {
             [CompletionResult]::new('init', 'init', [CompletionResultType]::ParameterValue, 'Save dotfiles defaults, initialize Apple settings and optionally restore offline keys')
+            [CompletionResult]::new('repo', 'repo', [CompletionResultType]::ParameterValue, 'Manage repository-local Git settings')
             [CompletionResult]::new('dotfile', 'dotfile', [CompletionResultType]::ParameterValue, 'Manage dotfiles from a Git repository')
             [CompletionResult]::new('secrets', 'secrets', [CompletionResultType]::ParameterValue, 'Back up and restore GPG and SSH keys independently of dotfiles')
             [CompletionResult]::new('completions', 'completions', [CompletionResultType]::ParameterValue, 'Generate shell completions from the current command definitions')
@@ -492,6 +601,29 @@ Register-ArgumentCompleter -Native -CommandName 'stool' -ScriptBlock {
             break
         }
         'stool;help;init' {
+            break
+        }
+        'stool;help;repo' {
+            [CompletionResult]::new('signingkey', 'signingkey', [CompletionResultType]::ParameterValue, 'Inspect and configure the repository''s OpenPGP signing key')
+            break
+        }
+        'stool;help;repo;signingkey' {
+            [CompletionResult]::new('list', 'list', [CompletionResultType]::ParameterValue, 'List usable local OpenPGP signing keys')
+            [CompletionResult]::new('set', 'set', [CompletionResultType]::ParameterValue, 'Select a key and enable automatic commit signing in this repository')
+            [CompletionResult]::new('verify', 'verify', [CompletionResultType]::ParameterValue, 'Sign and verify temporary data without creating a commit')
+            [CompletionResult]::new('reset', 'reset', [CompletionResultType]::ParameterValue, 'Remove only the repository-local signing key override')
+            break
+        }
+        'stool;help;repo;signingkey;list' {
+            break
+        }
+        'stool;help;repo;signingkey;set' {
+            break
+        }
+        'stool;help;repo;signingkey;verify' {
+            break
+        }
+        'stool;help;repo;signingkey;reset' {
             break
         }
         'stool;help;dotfile' {
