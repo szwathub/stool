@@ -268,6 +268,9 @@ _stool() {
             stool__help__dotfile,verify)
                 cmd="stool__help__dotfile__verify"
                 ;;
+            stool__help__repo,config)
+                cmd="stool__help__repo__config"
+                ;;
             stool__help__repo,signingkey)
                 cmd="stool__help__repo__signingkey"
                 ;;
@@ -289,11 +292,17 @@ _stool() {
             stool__help__secrets,restore)
                 cmd="stool__help__secrets__restore"
                 ;;
+            stool__repo,config)
+                cmd="stool__repo__config"
+                ;;
             stool__repo,help)
                 cmd="stool__repo__help"
                 ;;
             stool__repo,signingkey)
                 cmd="stool__repo__signingkey"
+                ;;
+            stool__repo__help,config)
+                cmd="stool__repo__help__config"
                 ;;
             stool__repo__help,help)
                 cmd="stool__repo__help__help"
@@ -1726,8 +1735,22 @@ _stool() {
             return 0
             ;;
         stool__help__repo)
-            opts="signingkey"
+            opts="config signingkey"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        stool__help__repo__config)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
             fi
@@ -1904,7 +1927,7 @@ _stool() {
             return 0
             ;;
         stool__repo)
-            opts="-v -h --path --verbose --help signingkey help"
+            opts="-v -h --path --verbose --help config signingkey help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1921,9 +1944,49 @@ _stool() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        stool__repo__help)
-            opts="signingkey help"
+        stool__repo__config)
+            opts="-v -h --identity --list --remote --dry-run --path --verbose --help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --identity)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                --remote)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                --path)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        stool__repo__help)
+            opts="config signingkey help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        stool__repo__help__config)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
             fi

@@ -57,8 +57,21 @@ Register-ArgumentCompleter -Native -CommandName 'stool' -ScriptBlock {
             [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
             [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
             [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('config', 'config', [CompletionResultType]::ParameterValue, 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules')
             [CompletionResult]::new('signingkey', 'signingkey', [CompletionResultType]::ParameterValue, 'Inspect and configure the repository''s OpenPGP signing key')
             [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
+            break
+        }
+        'stool;repo;config' {
+            [CompletionResult]::new('--identity', '--identity', [CompletionResultType]::ParameterName, 'Identity ID (required without terminal input)')
+            [CompletionResult]::new('--remote', '--remote', [CompletionResultType]::ParameterName, 'Remote used only to recommend identities (default: the only remote, otherwise origin)')
+            [CompletionResult]::new('--path', '--path', [CompletionResultType]::ParameterName, 'Repository directory (defaults to the current directory)')
+            [CompletionResult]::new('--list', '--list', [CompletionResultType]::ParameterName, 'List identities without changing configuration')
+            [CompletionResult]::new('--dry-run', '--dry-run', [CompletionResultType]::ParameterName, 'Preview the selected identity without writing Git configuration')
+            [CompletionResult]::new('-v', '-v', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('--verbose', '--verbose', [CompletionResultType]::ParameterName, 'Show more debugging information')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
             break
         }
         'stool;repo;signingkey' {
@@ -132,8 +145,12 @@ Register-ArgumentCompleter -Native -CommandName 'stool' -ScriptBlock {
             break
         }
         'stool;repo;help' {
+            [CompletionResult]::new('config', 'config', [CompletionResultType]::ParameterValue, 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules')
             [CompletionResult]::new('signingkey', 'signingkey', [CompletionResultType]::ParameterValue, 'Inspect and configure the repository''s OpenPGP signing key')
             [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
+            break
+        }
+        'stool;repo;help;config' {
             break
         }
         'stool;repo;help;signingkey' {
@@ -604,7 +621,11 @@ Register-ArgumentCompleter -Native -CommandName 'stool' -ScriptBlock {
             break
         }
         'stool;help;repo' {
+            [CompletionResult]::new('config', 'config', [CompletionResultType]::ParameterValue, 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules')
             [CompletionResult]::new('signingkey', 'signingkey', [CompletionResultType]::ParameterValue, 'Inspect and configure the repository''s OpenPGP signing key')
+            break
+        }
+        'stool;help;repo;config' {
             break
         }
         'stool;help;repo;signingkey' {

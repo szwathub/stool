@@ -52,8 +52,20 @@ set edit:completion:arg-completer[stool] = {|@words|
             cand --verbose 'Show more debugging information'
             cand -h 'Print help'
             cand --help 'Print help'
+            cand config 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules'
             cand signingkey 'Inspect and configure the repository''s OpenPGP signing key'
             cand help 'Print this message or the help of the given subcommand(s)'
+        }
+        &'stool;repo;config'= {
+            cand --identity 'Identity ID (required without terminal input)'
+            cand --remote 'Remote used only to recommend identities (default: the only remote, otherwise origin)'
+            cand --path 'Repository directory (defaults to the current directory)'
+            cand --list 'List identities without changing configuration'
+            cand --dry-run 'Preview the selected identity without writing Git configuration'
+            cand -v 'Show more debugging information'
+            cand --verbose 'Show more debugging information'
+            cand -h 'Print help'
+            cand --help 'Print help'
         }
         &'stool;repo;signingkey'= {
             cand --path 'Repository directory (defaults to the current directory)'
@@ -115,8 +127,11 @@ set edit:completion:arg-completer[stool] = {|@words|
         &'stool;repo;signingkey;help;help'= {
         }
         &'stool;repo;help'= {
+            cand config 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules'
             cand signingkey 'Inspect and configure the repository''s OpenPGP signing key'
             cand help 'Print this message or the help of the given subcommand(s)'
+        }
+        &'stool;repo;help;config'= {
         }
         &'stool;repo;help;signingkey'= {
             cand list 'List usable local OpenPGP signing keys'
@@ -519,7 +534,10 @@ set edit:completion:arg-completer[stool] = {|@words|
         &'stool;help;init'= {
         }
         &'stool;help;repo'= {
+            cand config 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules'
             cand signingkey 'Inspect and configure the repository''s OpenPGP signing key'
+        }
+        &'stool;help;repo;config'= {
         }
         &'stool;help;repo;signingkey'= {
             cand list 'List usable local OpenPGP signing keys'

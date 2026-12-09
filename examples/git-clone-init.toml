@@ -1,0 +1,13 @@
+# Save as ~/.git-clone-init.toml. Remote patterns only mark recommendations.
+[[identities]]
+id = "personal"
+name = "Your Name"
+email = "you@example.com"
+signingkey = "" # Empty or omitted preserves the repository's existing key.
+patterns = ["*@github.com:*", "*//github.com/*"]
+
+[[identities]]
+id = "work"
+name = "Work Name"
+email = "you@company.example"
+patterns = ["*@git.company.example:*", "*//git.company.example/*"]

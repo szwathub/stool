@@ -1,3 +1,5 @@
+mod identity;
+
 use crate::cli::repo::{Commands, RepoCommand, Signingkey};
 use anyhow::{bail, Context, Result};
 use std::fs;
@@ -280,7 +282,23 @@ pub fn run(args: &RepoCommand) -> Result<()> {
     };
     repo.output(&["rev-parse", "--git-dir"])
         .context("Select a Git repository with --path")?;
-    let Commands::Signingkey { command } = &args.command;
+    let command = match &args.command {
+        Commands::Config {
+            remote,
+            identity,
+            list,
+            dry_run,
+        } => {
+            return identity::apply(
+                &repo,
+                remote.as_deref(),
+                identity.as_deref(),
+                *list,
+                *dry_run,
+            )
+        }
+        Commands::Signingkey { command } => command,
+    };
     match command {
         None => repo.status(),
         Some(Signingkey::List) => {

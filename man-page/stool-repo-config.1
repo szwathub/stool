@@ -1,0 +1,25 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH stool-repo-config 1  "stool-repo-config "
+.SH NAME
+stool\-repo\-config \- Select a repository identity from ~/.git\-clone\-init.toml or simple legacy rules
+.SH SYNOPSIS
+\fBstool\-repo\-config\fR [\fB\-\-identity\fR] [\fB\-\-list\fR] [\fB\-\-remote\fR] [\fB\-\-dry\-run\fR] [\fB\-h\fR|\fB\-\-help\fR]
+.SH DESCRIPTION
+Select a repository identity from ~/.git\-clone\-init.toml or simple legacy rules
+.SH OPTIONS
+.TP
+\fB\-\-identity\fR \fI<ID>\fR
+Identity ID (required without terminal input)
+.TP
+\fB\-\-list\fR
+List identities without changing configuration
+.TP
+\fB\-\-remote\fR \fI<NAME>\fR
+Remote used only to recommend identities (default: the only remote, otherwise origin)
+.TP
+\fB\-\-dry\-run\fR
+Preview the selected identity without writing Git configuration
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help

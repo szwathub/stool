@@ -13,6 +13,21 @@ pub struct RepoCommand {
 
 #[derive(Subcommand, Debug)]
 pub enum Commands {
+    /// Select a repository identity from ~/.git-clone-init.toml or simple legacy rules
+    Config {
+        /// Identity ID (required without terminal input)
+        #[arg(long, value_name = "ID", conflicts_with = "list")]
+        identity: Option<String>,
+        /// List identities without changing configuration
+        #[arg(long, conflicts_with = "dry_run")]
+        list: bool,
+        /// Remote used only to recommend identities (default: the only remote, otherwise origin)
+        #[arg(long, value_name = "NAME")]
+        remote: Option<String>,
+        /// Preview the selected identity without writing Git configuration
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// Inspect and configure the repository's OpenPGP signing key
     Signingkey {
         #[command(subcommand)]

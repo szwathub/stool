@@ -44,11 +44,19 @@ complete -c stool -n "__fish_stool_using_subcommand init" -l dry-run -d 'Preview
 complete -c stool -n "__fish_stool_using_subcommand init" -l non-interactive -d 'Allow package installation without terminal input; prepare privileges separately'
 complete -c stool -n "__fish_stool_using_subcommand init" -s v -l verbose -d 'Show more debugging information'
 complete -c stool -n "__fish_stool_using_subcommand init" -s h -l help -d 'Print help'
-complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from signingkey help" -l path -d 'Repository directory (defaults to the current directory)' -r -F
-complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from signingkey help" -s v -l verbose -d 'Show more debugging information'
-complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from signingkey help" -s h -l help -d 'Print help'
-complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from signingkey help" -f -a "signingkey" -d 'Inspect and configure the repository\'s OpenPGP signing key'
-complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from signingkey help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from config signingkey help" -l path -d 'Repository directory (defaults to the current directory)' -r -F
+complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from config signingkey help" -s v -l verbose -d 'Show more debugging information'
+complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from config signingkey help" -s h -l help -d 'Print help'
+complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from config signingkey help" -f -a "config" -d 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules'
+complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from config signingkey help" -f -a "signingkey" -d 'Inspect and configure the repository\'s OpenPGP signing key'
+complete -c stool -n "__fish_stool_using_subcommand repo; and not __fish_seen_subcommand_from config signingkey help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from config" -l identity -d 'Identity ID (required without terminal input)' -r
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from config" -l remote -d 'Remote used only to recommend identities (default: the only remote, otherwise origin)' -r
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from config" -l path -d 'Repository directory (defaults to the current directory)' -r -F
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from config" -l list -d 'List identities without changing configuration'
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from config" -l dry-run -d 'Preview the selected identity without writing Git configuration'
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from config" -s v -l verbose -d 'Show more debugging information'
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from config" -s h -l help -d 'Print help'
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from signingkey" -l path -d 'Repository directory (defaults to the current directory)' -r -F
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from signingkey" -s v -l verbose -d 'Show more debugging information'
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from signingkey" -s h -l help -d 'Print help'
@@ -57,6 +65,7 @@ complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcom
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from signingkey" -f -a "verify" -d 'Sign and verify temporary data without creating a commit'
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from signingkey" -f -a "reset" -d 'Remove only the repository-local signing key override'
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from signingkey" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from help" -f -a "config" -d 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules'
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from help" -f -a "signingkey" -d 'Inspect and configure the repository\'s OpenPGP signing key'
 complete -c stool -n "__fish_stool_using_subcommand repo; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
 complete -c stool -n "__fish_stool_using_subcommand dotfile; and not __fish_seen_subcommand_from init diff status apply update managed add edit unmanaged verify doctor archive execute-template data keygen cd help" -l source -d 'Local source repository (saved by init)' -r -F
@@ -254,6 +263,7 @@ complete -c stool -n "__fish_stool_using_subcommand help; and not __fish_seen_su
 complete -c stool -n "__fish_stool_using_subcommand help; and not __fish_seen_subcommand_from init repo dotfile secrets completions man apple help" -f -a "man" -d 'Render the manual, or write all command manuals to a directory'
 complete -c stool -n "__fish_stool_using_subcommand help; and not __fish_seen_subcommand_from init repo dotfile secrets completions man apple help" -f -a "apple" -d 'Manage macOS preferences and Homebrew independently of dotfiles'
 complete -c stool -n "__fish_stool_using_subcommand help; and not __fish_seen_subcommand_from init repo dotfile secrets completions man apple help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c stool -n "__fish_stool_using_subcommand help; and __fish_seen_subcommand_from repo" -f -a "config" -d 'Select a repository identity from ~/.git-clone-init.toml or simple legacy rules'
 complete -c stool -n "__fish_stool_using_subcommand help; and __fish_seen_subcommand_from repo" -f -a "signingkey" -d 'Inspect and configure the repository\'s OpenPGP signing key'
 complete -c stool -n "__fish_stool_using_subcommand help; and __fish_seen_subcommand_from dotfile" -f -a "init" -d 'Clone a Git URL and save configuration'
 complete -c stool -n "__fish_stool_using_subcommand help; and __fish_seen_subcommand_from dotfile" -f -a "diff" -d 'Preview content and permission changes without writing'

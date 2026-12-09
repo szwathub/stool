@@ -134,3 +134,18 @@ MIT · Zhiwei Sun (@szwathub) · szwathub@gmail.com
 `verify` 使用临时数据验证本地签名，不创建提交，也不代表托管平台已认可公钥；`reset` 仅移除仓库本地密钥覆盖，保留自动签名开关。`set`/`reset` 支持 `--dry-run`，不签名、不写配置。通过 `stool repo --path <目录>` 指定其他仓库。
 
 这些操作不修改邮箱、标签签名、签名格式或全局配置。签名格式未设置时使用 Git 默认 OpenPGP；有效格式为 SSH/X.509 时拒绝设置 GPG key。配置路径会在变更前显示，linked worktrees 共享仓库配置。密钥导入、备份、恢复仍由 GPG 和 `stool secrets` 负责。
+
+### 选择仓库身份
+
+`stool repo config` 列出身份（ID、姓名、邮箱、签名密钥），交互选择后显示差异并原子更新仓库本地 `user.name`、`user.email`、`user.signingkey`。没有 remote 也可使用。有 remote 时，唯一 remote 或 `origin` 的 URL 仅用于标记推荐项；没有匹配或多个 remote 且无 `origin` 时不推荐，也不阻止选择。`--remote <名称>` 可以指定推荐参考，推荐项不会自动应用。
+
+优先读取 `~/.git-clone-init.toml`，格式见 `examples/git-clone-init.toml`。每项为 `[[identities]]`，必填 `id`（唯一）、`name`、`email`，可选 `signingkey` 和 `patterns`（URL glob 数组）。空签名密钥保留原值。
+
+- `--list`：列出身份，不修改配置。
+- `--identity <ID>`：明确指定身份；非交互环境必须指定，即使只有一个身份或匹配 remote。
+- `--dry-run`：预览选定身份的差异，不写入。
+- 沿用 `repo --path <目录>` 选择仓库。
+
+没有 TOML 时，只读解析旧 `~/.git-clone-init` 的简单 Bash `case "$url" in` 分支与逐行字面量赋值，按顺序生成 `profile-1`、`profile-2` 等 ID；不执行 Bash、不自动迁移或覆盖文件。复杂表达式或其他语句会报错，需手动迁移到 TOML。不会读取仓库中的同名文件。
+
+重复执行无差异时不写入，配置无效或选择失败时不修改仓库。不修改全局配置、remote、签名开关或格式；密钥验证和签名开关继续使用 `signingkey` 管理。
