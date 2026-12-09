@@ -1,5 +1,7 @@
 # stool
 
+[发布说明](CHANGELOG.md)
+
 开发环境管理工具：部署 dotfiles、初始化 macOS，并在仓库外加密备份和恢复 GPG / SSH 密钥。
 
 | 命令 | 用途 |
